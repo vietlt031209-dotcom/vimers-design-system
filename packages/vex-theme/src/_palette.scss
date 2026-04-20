@@ -1,0 +1,136 @@
+// ══════════════════════════════════════════════════════════════
+// VIMERS PALETTE — Angular Material Override for Vex
+// ══════════════════════════════════════════════════════════════
+
+@use '@angular/material' as mat;
+@use 'sass:map';
+
+// ─── Vimers Ocean palette (matches @vimers/design-tokens) ─────
+$vimers-ocean: (
+  50:  #f0f7fa,
+  100: #dceff5,
+  200: #b8dfeb,
+  300: #87c8dc,
+  400: #4fabc7,
+  500: #2e8fb0,    // ← brand primary
+  600: #237595,
+  700: #1f5e7a,
+  800: #1e4f65,
+  900: #1d4256,
+  A100: #b8dfeb,
+  A200: #4fabc7,
+  A400: #2e8fb0,
+  A700: #1f5e7a,
+  contrast: (
+    50:  rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: rgba(black, 0.87),
+    A200: white,
+    A400: white,
+    A700: white,
+  )
+);
+
+$vimers-signal: (
+  50:  #fff4ed,
+  100: #ffe6d5,
+  200: #ffc9a8,
+  300: #ffa372,
+  400: #fb923c,
+  500: #f97316,
+  600: #ea580c,
+  700: #c2410c,
+  A100: #ffc9a8,
+  A200: #fb923c,
+  A400: #f97316,
+  A700: #ea580c,
+  contrast: (
+    50: rgba(black, 0.87), 100: rgba(black, 0.87), 200: rgba(black, 0.87),
+    300: rgba(black, 0.87), 400: rgba(black, 0.87), 500: white,
+    600: white, 700: white, A100: rgba(black, 0.87), A200: white,
+    A400: white, A700: white,
+  )
+);
+
+$vimers-danger: (
+  50: #fef2f2, 100: #fee2e2, 500: #ef4444, 600: #dc2626, 700: #b91c1c,
+  A100: #fee2e2, A200: #ef4444, A400: #dc2626, A700: #b91c1c,
+  contrast: (50: rgba(black, 0.87), 100: rgba(black, 0.87), 500: white,
+             600: white, 700: white, A100: rgba(black, 0.87),
+             A200: white, A400: white, A700: white)
+);
+
+// ─── Define Material palettes ────────────────────────────────
+$vimers-primary: mat.define-palette($vimers-ocean, 500);
+$vimers-accent:  mat.define-palette($vimers-signal, 500);
+$vimers-warn:    mat.define-palette($vimers-danger, 500);
+
+// ─── Build light theme ───────────────────────────────────────
+$vimers-light-theme: mat.define-light-theme((
+  color: (
+    primary: $vimers-primary,
+    accent:  $vimers-accent,
+    warn:    $vimers-warn,
+  ),
+  density: 0,
+));
+
+// ─── Build dark theme ────────────────────────────────────────
+$vimers-dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $vimers-primary,
+    accent:  $vimers-accent,
+    warn:    $vimers-warn,
+  ),
+  density: 0,
+));
+
+// ─── Main mixin ──────────────────────────────────────────────
+@mixin vimers-material-theme() {
+  // Apply light theme by default
+  @include mat.all-component-themes($vimers-light-theme);
+
+  // Dark mode (opt-in via .dark class on html/body)
+  .dark {
+    @include mat.all-component-colors($vimers-dark-theme);
+  }
+
+  // ─── Vex-specific CSS variables override ──────────────────
+  // Vex dùng CSS vars cho theme, override chúng để match Vimers
+  :root {
+    --vex-color-primary:            #2e8fb0;
+    --vex-color-primary-contrast:   #ffffff;
+    --vex-color-accent:             #f97316;
+    --vex-color-accent-contrast:    #ffffff;
+    --vex-color-warn:               #ef4444;
+    --vex-color-warn-contrast:      #ffffff;
+
+    // Vex layout vars
+    --vex-background-background:    #f7f9fa;
+    --vex-background-card:          #ffffff;
+    --vex-background-hover:         #f0f7fa;
+    --vex-foreground-text:          #1a2126;
+    --vex-foreground-secondary-text: #6b7d87;
+    --vex-foreground-divider:       #dde4e8;
+
+    // Brand identity for Vimers
+    --vm-brand:                     #2e8fb0;
+    --vm-brand-soft:                #f0f7fa;
+    --vm-brand-hover:               #237595;
+  }
+}
+
+// Export palettes cho consumers muốn dùng trực tiếp
+$vimers-palettes: (
+  ocean:  $vimers-ocean,
+  signal: $vimers-signal,
+  danger: $vimers-danger,
+);

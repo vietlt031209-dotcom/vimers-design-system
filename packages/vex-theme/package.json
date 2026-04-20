@@ -1,0 +1,38 @@
+{
+  "name": "@vimers/vex-theme",
+  "version": "0.1.0",
+  "description": "Vimers brand theme override for Vex Angular Material template. Drop-in SCSS to apply Vimers identity across all Vex-based projects (CXM, Portal, Loyalty, DMS).",
+  "author": "Vimers Team",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vimers/vimers-design-system.git",
+    "directory": "packages/vex-theme"
+  },
+  "main": "./index.scss",
+  "exports": {
+    ".": "./index.scss",
+    "./palette": "./src/_palette.scss",
+    "./typography": "./src/_typography.scss",
+    "./components": "./src/_components.scss",
+    "./vex-config": "./src/vex-config.ts"
+  },
+  "files": [
+    "index.scss",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "echo 'No build step — SCSS served directly' && exit 0",
+    "test": "echo \"No tests\" && exit 0",
+    "lint": "echo \"No linting\" && exit 0"
+  },
+  "peerDependencies": {
+    "@angular/material": ">=17.0.0",
+    "@vimers/design-tokens": "workspace:*"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@vimers/ui-angular",
+  "version": "0.1.0",
+  "description": "Vimers Angular component library — standalone components cho CXM, Portal, Loyalty, DMS",
+  "author": "Vimers Team",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vimers/vimers-design-system.git",
+    "directory": "packages/ui-angular"
+  },
+  "scripts": {
+    "build": "ng build @vimers/ui-angular",
+    "test": "ng test @vimers/ui-angular --watch=false",
+    "lint": "ng lint @vimers/ui-angular"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=17.0.0",
+    "@angular/core": ">=17.0.0",
+    "@angular/forms": ">=17.0.0",
+    "@vimers/design-tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@angular/cli": "^17.3.0",
+    "@angular-devkit/build-angular": "^17.3.0",
+    "ng-packagr": "^17.3.0"
+  }
+}

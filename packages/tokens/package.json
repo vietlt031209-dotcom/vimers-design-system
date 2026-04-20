@@ -1,0 +1,45 @@
+{
+  "name": "@vimers/design-tokens",
+  "version": "0.1.0",
+  "description": "Design tokens for the Vimers Design System — single source of truth for colors, typography, spacing, and motion",
+  "author": "Vimers Team",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vimers/vimers-design-system.git",
+    "directory": "packages/tokens"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./scss": "./dist/tokens.scss",
+    "./css": "./dist/tokens.css",
+    "./tailwind": "./dist/tailwind.js",
+    "./json": "./dist/tokens.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch",
+    "clean": "rm -rf dist",
+    "test": "echo \"No tests yet\" && exit 0",
+    "lint": "echo \"No linting yet\" && exit 0"
+  },
+  "devDependencies": {
+    "style-dictionary": "^4.1.4",
+    "chokidar": "^4.0.1"
+  }
+}

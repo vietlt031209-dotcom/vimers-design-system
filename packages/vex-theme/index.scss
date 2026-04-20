@@ -1,0 +1,32 @@
+// ══════════════════════════════════════════════════════════════
+// @vimers/vex-theme — MAIN ENTRY
+// Import this ONCE in your Vex project's styles.scss
+//
+// Usage:
+//   @use '@vimers/vex-theme' as vimers;
+//   @include vimers.apply();
+// ══════════════════════════════════════════════════════════════
+
+@use '@angular/material' as mat;
+@use 'src/palette' as palette;
+@use 'src/typography' as typography;
+@use 'src/components' as components;
+
+@mixin apply() {
+  // 1. Include Angular Material core once
+  @include mat.core();
+
+  // 2. Apply Vimers Material theme (palette override)
+  @include palette.vimers-material-theme();
+
+  // 3. Apply typography overrides (Fraunces + Inter)
+  @include typography.vimers-typography();
+
+  // 4. Apply component-level polish (Vex adjustments)
+  @include components.vimers-components();
+}
+
+// Re-export individual pieces cho advanced customization
+@forward 'src/palette';
+@forward 'src/typography';
+@forward 'src/components';
